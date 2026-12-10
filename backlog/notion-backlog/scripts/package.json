@@ -1,0 +1,9 @@
+{
+  "name": "notion-backlog-scripts",
+  "private": true,
+  "type": "module",
+  "os": ["linux", "darwin"],
+  "engines": {
+    "node": ">=18.16.0"
+  }
+}

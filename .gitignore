@@ -5,5 +5,7 @@ __pycache__/
 *.egg-info/
 .venv/
 dist/
+!backlog/notion-backlog/scripts/dist/
+!backlog/notion-backlog/scripts/dist/**
 .DS_Store
 *.bak.*

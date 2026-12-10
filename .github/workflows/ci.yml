@@ -20,7 +20,7 @@ jobs:
         run: node scripts/lint-skills.mjs
 
       - name: Run unit tests
-        run: node --test scripts/test-lint-skills.mjs backlog/notion-backlog/scripts/test-gitlab-preflight.mjs
+        run: node --test scripts/test-lint-skills.mjs backlog/notion-backlog/scripts/test-gitlab-preflight.mjs backlog/notion-backlog/scripts/test-worktree.mjs
 
       - name: Validate install.sh syntax
         run: bash -n install.sh
