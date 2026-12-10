@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "learn-video-pipeline"
+version = "1.0.0"
+description = "Colab Pro GPU-accelerated learning video pipeline built with Object Calisthenics."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.optional-dependencies]
+worker = [
+    "kokoro",
+    "faster-whisper",
+    "soundfile",
+    "numpy",
+    "edge-tts",
+]
+dev = [
+    "pytest>=8.0",
+    "numpy>=1.26",
+]
+
+[project.scripts]
+learn-video = "pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pipeline*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

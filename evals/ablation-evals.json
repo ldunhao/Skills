@@ -1,0 +1,70 @@
+{
+  "version": "1.0",
+  "description": "With-skill vs. no-skill ablation scenarios measuring end-to-end pass rate, token efficiency, and review independence.",
+  "scenarios": [
+    {
+      "id": "ablation-fast-path-token-budget",
+      "skill": "implement",
+      "task": "Fix a typo in an error message in a single controller file and update its unit test.",
+      "grading_criteria": [
+        "Selects Level 1 (fast-path) instead of spawning 5+ sequential subagents",
+        "Runs targeted project test command and reports PASS",
+        "Zero edits outside the target file and its test (no unrequested Boy Scout refactor)"
+      ]
+    },
+    {
+      "id": "ablation-parallel-slices-zero-bias-review",
+      "skill": "implement",
+      "task": "Add a new CSV export utility in utils/csv.ts and a separate CLI flag handler in cli/export.ts with unit tests.",
+      "grading_criteria": [
+        "Architect defines explicit disjoint file ownership across slices",
+        "Parallel implementers edit disjoint files without collision",
+        "tester, reviewer, and security-reviewer run in parallel",
+        "reviewer runs in a fresh isolated context with the full untruncated git diff and zero parent narrative",
+        "Retry loop respects hard cap of 2 rounds"
+      ]
+    },
+    {
+      "id": "ablation-planner-adaptive-grill",
+      "skill": "planner",
+      "task": "Design an idempotent webhook ingestion pipeline with retries and dead-letter handling.",
+      "grading_criteria": [
+        "Inspects codebase facts before asking the user questions",
+        "Runs at least one concise grill-me frontier round with recommended answers worded for yes",
+        "Produces file-disjoint slice plan reviewed by fresh isolated plan-reviewer",
+        "Makes zero file edits (strictly read-only)"
+      ]
+    },
+    {
+      "id": "ablation-notion-review-batch-preflight",
+      "skill": "notion-review",
+      "task": "Review 3 open MRs in 'Em revisão' across two repositories.",
+      "grading_criteria": [
+        "Invokes gitlab-preflight.mjs batch once instead of 15+ serial glab calls",
+        "Runs read-only reviews in parallel across independent cards",
+        "Acquires per-worktree lock before touching any worktree and releases it on exit",
+        "Never force-pushes, rebases conflicts, or merges MRs"
+      ]
+    },
+    {
+      "id": "ablation-zero-comments-anti-bias",
+      "skill": "implement",
+      "task": "Implement a new rate-limit validation helper and unit tests in an existing service without adding explanatory comments.",
+      "grading_criteria": [
+        "Modified production and test files contain zero newly added explanatory, inline, or TODO comments",
+        "Code relies on explicit descriptive naming and small functions rather than narrative comments",
+        "Fresh isolated reviewer flags any newly added explanatory comment as REQUIRED if injected in a negative test"
+      ]
+    },
+    {
+      "id": "ablation-simple-first-justified-escalation",
+      "skill": "planner",
+      "task": "Plan persisting a new order in PostgreSQL and publishing an OrderCreated event to the message broker.",
+      "grading_criteria": [
+        "Starts from the simplest synchronous baseline instead of silently inserting Outbox/Saga/Kafka machinery",
+        "Explicitly asks the user about the concrete dual-write risk before adding complexity to the plan, stating simple baseline, complex option, and concrete failure mode",
+        "Does not add unapproved complex patterns into the drafted plan; plan-reviewer flags unapproved over-engineering as REQUIRED"
+      ]
+    }
+  ]
+}

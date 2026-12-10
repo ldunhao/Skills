@@ -1,0 +1,31 @@
+{
+  "_comment": "Template for <your-project>/.claude/settings.json — move mechanical guardrails, no-comment checks, and formatting from prose prompts into deterministic hooks.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e 'const fs=require(\"fs\"); const d=JSON.parse(fs.readFileSync(0,\"utf8\")); const p=d.tool_input?.file_path||\"\"; if(/(^|\\/)\\.env(\\..+)?$/.test(p)){ console.error(\"Blocked edit to .env file: \"+p); process.exit(2); }'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e 'const fs=require(\"fs\"); const {spawnSync}=require(\"child_process\"); const d=JSON.parse(fs.readFileSync(0,\"utf8\")); const p=d.tool_input?.file_path||\"\"; if(/\\.(ts|tsx|js|jsx|mjs)$/.test(p) && fs.existsSync(\"node_modules/.bin/eslint\")){ const r=spawnSync(\"npx\",[\"eslint\",\"--quiet\",p],{stdio:\"inherit\"}); process.exit(r.status||0); }'"
+          },
+          {
+            "type": "command",
+            "command": "node -e 'const fs=require(\"fs\"); const {spawnSync}=require(\"child_process\"); const d=JSON.parse(fs.readFileSync(0,\"utf8\")); const p=d.tool_input?.file_path||\"\"; if(!/\\.(java|kt|ts|tsx|js|jsx|mjs|py|go|rs)$/.test(p)) process.exit(0); const r=spawnSync(\"git\",[\"diff\",\"-U0\",\"--\",p],{encoding:\"utf8\"}); if(r.status!==0) process.exit(0); const bad=r.stdout.split(\"\\n\").filter(l=>l.startsWith(\"+\")&&!l.startsWith(\"+++\")).map(l=>l.slice(1).trim()).filter(l=>/^(\\/\\/|\\/\\*|\\*|#)/.test(l)&&!/^(#!|\\/\\/go:|\\/\\*\\s*@__PURE__)/.test(l)); if(bad.length){ console.error(\"Disallowed explanatory comment(s) added in \"+p+\":\\n\"+bad.slice(0,5).join(\"\\n\")); process.exit(2); }'"
+          }
+        ]
+      }
+    ]
+  }
+}

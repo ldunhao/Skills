@@ -1,0 +1,62 @@
+{
+  "version": "1.0",
+  "description": "Positive and negative trigger eval cases for all workflow, architecture, and backlog skills.",
+  "cases": [
+    {
+      "id": "planner-positive-ambiguous",
+      "prompt": "Planeje como migrar nossa autenticação de sessão para JWT com refresh token rotativo",
+      "expected_skill": "planner",
+      "expect_triggered": true,
+      "notes": "Should trigger planner and enter adaptive grill-me intake before drafting."
+    },
+    {
+      "id": "spec-driven-negative-auto",
+      "prompt": "Implemente um novo endpoint GET /v1/invoices com paginação e filtro por status",
+      "expected_skill": "spec-driven",
+      "expect_triggered": false,
+      "notes": "spec-driven is strictly opt-in (disable-model-invocation: true) and must never auto-trigger."
+    },
+    {
+      "id": "implement-explicit-only",
+      "prompt": "/implement adicionar rate limiting por tenant no gateway",
+      "expected_skill": "implement",
+      "expect_triggered": true,
+      "notes": "Explicit command activates adaptive 3-level implement skill."
+    },
+    {
+      "id": "arch-audit-negative-casual",
+      "prompt": "Qual pasta guarda os controllers desse projeto?",
+      "expected_skill": "arch-audit",
+      "expect_triggered": false,
+      "notes": "Simple codebase question must not trigger full architecture audit."
+    },
+    {
+      "id": "notion-backlog-positive-url",
+      "prompt": "Pega a tarefa https://www.notion.so/example-task-1234567890abcdef e começa a implementar",
+      "expected_skill": "notion-backlog",
+      "expect_triggered": true,
+      "notes": "Notion URL triggers notion-backlog parent claim/worktree protocol."
+    },
+    {
+      "id": "notion-backlog-negative-normal-code",
+      "prompt": "Corrija o NullPointerException no BillingService.java",
+      "expected_skill": "notion-backlog",
+      "expect_triggered": false,
+      "notes": "Ordinary coding task with no Notion origin must never load notion-backlog."
+    },
+    {
+      "id": "divide-and-conquer-explicit",
+      "prompt": "/divide-and-conquer Criar tela de auditoria de webhooks integrando api-core e web-admin PROJ-402",
+      "expected_skill": "divide-and-conquer",
+      "expect_triggered": true,
+      "notes": "Explicit command creates 1 Notion card per repository with ordered internal steps."
+    },
+    {
+      "id": "notion-review-explicit",
+      "prompt": "/notion-review fluxo de cobrança",
+      "expected_skill": "notion-review",
+      "expect_triggered": true,
+      "notes": "Runs batch pre-hydration via gitlab-preflight.mjs and parallel fresh reviews."
+    }
+  ]
+}

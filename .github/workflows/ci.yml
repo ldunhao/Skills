@@ -1,0 +1,43 @@
+name: Skill Hygiene CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run Skill Linter
+        run: node scripts/lint-skills.mjs
+
+      - name: Run unit tests
+        run: node --test scripts/test-lint-skills.mjs backlog/notion-backlog/scripts/test-gitlab-preflight.mjs
+
+      - name: Validate install.sh syntax
+        run: bash -n install.sh
+
+      - name: Validate JSON manifests and evals
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const files = [
+              ".claude-plugin/plugin.json",
+              ".claude-plugin/marketplace.json",
+              "configs/project-templates/hooks-example.json",
+              "evals/trigger-evals.json",
+              "evals/ablation-evals.json"
+            ];
+            for (const file of files) {
+              JSON.parse(fs.readFileSync(file, "utf8"));
+            }
+            console.log("All JSON manifests valid.");
+          '

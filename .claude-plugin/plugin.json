@@ -1,0 +1,25 @@
+{
+  "name": "ldunhao-skills",
+  "version": "1.0.0",
+  "description": "Multi-agent engineering skills, native zero-bias subagents, and Notion/GitLab backlog automation for Claude Code, Codex, and Antigravity.",
+  "author": {
+    "name": "ldunhao"
+  },
+  "repository": "https://github.com/ldunhao/Skills",
+  "license": "MIT",
+  "skills": [
+    "./workflow/implement",
+    "./workflow/planner",
+    "./workflow/spec-driven",
+    "./workflow/log-papercut",
+    "./architecture/arch-audit",
+    "./backlog/notion-backlog",
+    "./backlog/divide-and-conquer",
+    "./backlog/notion-next-task",
+    "./backlog/notion-review",
+    "./learning/learn-topic",
+    "./learning/learn-from-codebase",
+    "./learning/learn-video"
+  ],
+  "agents": "./configs/claude/agents"
+}

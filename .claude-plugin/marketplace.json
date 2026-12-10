@@ -1,0 +1,29 @@
+{
+  "name": "ldunhao-skills",
+  "owner": {
+    "name": "ldunhao"
+  },
+  "metadata": {
+    "description": "Multi-agent engineering skills, zero-bias review subagents, and backlog automation.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ldunhao-skills",
+      "source": "./",
+      "description": "Adaptive 3-level coding workflow, simple-first planning, architecture audit, Notion/GitLab backlog automation, and learning skills + native subagents.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "category": "development",
+      "tags": [
+        "skills",
+        "workflow",
+        "subagents",
+        "planning",
+        "code-review",
+        "notion",
+        "gitlab"
+      ]
+    }
+  ]
+}
